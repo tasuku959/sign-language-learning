@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 👆これを追加することで、スマホの画面幅を基準にサイトを表示できるようになる。 -->
+  <title>手話学習サイト</title>
+  <link rel="stylesheet" href="style(2).css">
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-inner">
+
+      <!-- ドロップダウンメニュー -->
+<div class="dropdown">
+
+  <!-- メニューボタン -->
+  <button
+    type="button"
+    id="dropdown-button"
+    aria-label="メニュー"
+    aria-expanded="false">
+
+    <img
+      src="images/ドロップダウンメニューボタン.PNG"
+      alt="メニュー">
+
+  </button>
+
+  <!-- メニューリスト -->
+  <ul id="dropdown-menu" hidden>
+
+    <!-- ログイン中のユーザー名 -->
+    <li id="account-user" hidden></li>
+
+    <!-- ログイン -->
+    <li id="login-menu-item">
+      <button type="button" id="login-button">
+        ログイン
+      </button>
+    </li>
+
+    <!-- マイページ -->
+    <li id="mypage-menu-item" hidden>
+      <button type="button" disabled>
+        マイページ（準備中）
+      </button>
+    </li>
+
+    <!-- ログアウト -->
+    <li id="logout-menu-item" hidden>
+      <button type="button" id="logout-button">
+        ログアウト
+      </button>
+    </li>
+
+    <!-- お問い合わせ -->
+    <li>
+      <button type="button" id="contact-button">
+        お問い合わせ
+      </button>
+    </li>
+
+  </ul>
+
+</div>
+
+      <div class="language-switching">
+        <button type="button"
+        class="language-button active"
+        id="sign-button">手話</button>
+
+        <button type="button" class="language-button" id="finger-button">指文字</button>
+      </div>
+
+    </div>
+  </header>
+
+
+<!-- =========================
+     しゅわページ
+========================= -->
+<div id="sign-page">
+  <main>
+
+    <div class="container main-container">
+
+      <!-- 左側 -->
+      <section class="learning-area">
+
+
+        <!-- しらべる・クイズ切り替えボタン -->
+        <div class="mode-switch" data-category="ロボコンでよくつかうしゅわ">
+
+          <button
+            type="button"
+            class="mode-button active"
+            id="search-button">
+            調べる
+          </button>
+
+          <button
+            type="button"
+            class="mode-button"
+            id="quiz-button">
+            クイズ
+          </button>
+
+          <!-- しゅわ検索エリア -->
+          <!-- 検索 -->
+          <div class="search-area">
+
+            <input
+              type="text"
+              id="sign-search-input"
+              placeholder="手話を検索">
+
+            <button
+              type="button"
+              id="sign-search-button">
+              検索
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- =========================
+            しゅわページ
+        ========================= -->
+        <!-- =========================
+             調べるモード
+        ========================== -->
+
+        <div
+          class="learning-screen"
+          id="search-screen">
+
+        <p class="subtitle">
+          画像をクリックすると拡大表示されます。<br>
+          ▶をクリックすると動画が再生されます。
+        </p>
+
+          <div class="item-contents">
+          </div>
+
+        </div>
+
+
+        <!-- =========================
+            しゅわページ
+        ========================= -->
+        <!-- =========================
+             クイズモード
+        ========================== -->
+
+        <div
+          class="quiz-screen"
+          id="quiz-screen">
+
+        <p class="subtitle">
+          下の画像に表示される手話を見て、<br>
+          答えを入力してください。<br>
+          ※ひらがなで入力してください。
+        </p>
+
+
+        <!-- =========================
+            しゅわページ
+        ========================= -->
+        <!-- =========================
+             クイズモード
+        ========================== -->
+        <div class="quiz-content">
+
+          <!-- YouTube動画 -->
+          <div
+            class="quiz-video"
+            id="quiz-video">
+          </div>
+
+          <!-- 全問終了後の結果表示 -->
+          <div id="quiz-inline-results" style="display: none;">
+
+            <h2 id="quiz-inline-score"></h2>
+
+            <div id="quiz-inline-list"></div>
+
+          </div>
+
+
+          <!-- 回答入力 -->
+          <div
+            class="answer-area"
+            id="quiz-answer-area">
+
+            <input
+              type="text"
+              id="quiz-answer-input"
+              placeholder="答えを入力してください">
+
+            <button
+              type="button"
+              id="quiz-answer-button">
+              回答
+            </button>
+
+          </div>
+
+
+          <!-- 正解を表示する場所 -->
+          <p
+            class="quiz-answer-title"
+            id="quiz-answer-title">
+          </p>
+
+
+          <!-- 回答後に表示 -->
+          <div
+            class="quiz-after-buttons"
+            id="quiz-after-buttons">
+
+            <a
+              href="#"
+              class="view-results-button"
+              id="view-results-button">
+              結果を見る
+            </a>
+
+            <a
+              href="#"
+              class="next-button"
+              id="next-quiz-button">
+              次へ
+            </a>
+
+          </div>
+
+        </div>
+
+        </div>
+
+        <!-- 未完成カテゴリー用の案内画像 -->
+        <div id="sign-incomplete-screen" class="sign-incomplete-screen" hidden>
+          <img src="images/未完成ですごめんなさい②.png" alt="現在、制作中です。完成まで今しばらくお待ちください。">
+        </div>
+
+      </section>
+
+
+      <!-- 右側カテゴリー -->
+      <aside class="category-list">
+
+        <button class="category-item active"
+        data-category="robocon">
+          よく使う手話
+        </button>
+
+        <button class="category-item category-incomplete"
+        data-category="greetings" aria-describedby="category-tooltip-1">
+        挨拶
+          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
+完成まで今しばらくお待ちください。</span>
+        </button>
+
+        <button class="category-item category-incomplete"
+        data-category="school" aria-describedby="category-tooltip-2">
+        学校
+          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
+完成まで今しばらくお待ちください。</span>
+        </button>
+
+        <button class="category-item category-incomplete"
+        data-category="family" aria-describedby="category-tooltip-3">
+        家族
+          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
+完成まで今しばらくお待ちください。</span>
+        </button>
+
+        <button class="category-item category-incomplete" data-category="sports" aria-describedby="category-tooltip-4">
+        スポーツ
+          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
+完成まで今しばらくお待ちください。</span>
+        </button>
+        
+        <button class="category-item category-incomplete" data-category="food" aria-describedby="category-tooltip-5">
+        食べ物
+          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
+完成まで今しばらくお待ちください。</span>
+        </button>
+
+        <button class="category-item category-incomplete" data-category="animal" aria-describedby="category-tooltip-6">
+        生き物
+          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
+完成まで今しばらくお待ちください。</span>
+        </button>
+
+        <button class="category-item category-incomplete" data-category="time" aria-describedby="category-tooltip-7">
+        時間
+          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
+完成まで今しばらくお待ちください。</span>
+        </button>
+
+        <button class="category-item category-incomplete" data-category="question" aria-describedby="category-tooltip-8">
+        疑問視
+          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
+完成まで今しばらくお待ちください。</span>
+        </button>
+
+        <button class="category-item category-incomplete" data-category="connection" aria-describedby="category-tooltip-9">
+        接続詞
+          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
+完成まで今しばらくお待ちください。</span>
+        </button>
+
+      </aside>
+
+    </div>
+
+  </main>
+</div>
+
+
+<!-- =========================
+     ゆびもじページ
+========================= -->
+<div id="finger-page">
+
+  <main>
+
+    <div class="container main-container">
+
+      <!-- 左側 -->
+      <section class="learning-area">
+
+        <!-- =========================
+            ゆびもじ：最初の案内画面
+        ========================= -->
+        <div
+          class="category-guide"
+          id="finger-category-guide">
+
+          <!-- セリフ -->
+          <div class="guide-speech">
+
+            <img
+              src="images/吹き出し.png"
+              alt=""
+              class="guide-speech-image">
+
+            <p class="guide-message">
+              学習したい指文字を<br>
+              選択してください。
+            </p>
+
+          </div>
+
+
+          <!-- たすくイラスト -->
+          <img
+            src="images/たすくイラスト化.png"
+            alt="カテゴリーをえらんでね"
+            class="guide-character">
+
+        </div>
+
+        <div
+          class="mode-switch"
+          data-category="指文字表">
+
+          <button
+            type="button"
+            class="mode-button active"
+            id="finger-search-button">
+            調べる
+          </button>
+
+          <button
+            type="button"
+            class="mode-button"
+            id="finger-quiz-button">
+            クイズ
+          </button>
+
+          <!-- 指文字：おともだち・せんせい検索 -->
+          <div
+            class="search-area finger-item-search-area">
+
+            <input
+              type="text"
+              id="finger-item-search-input"
+              placeholder="名前を検索">
+
+            <button
+              type="button"
+              id="finger-item-search-button">
+              検索
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- 指文字：しらべる画面 -->
+        <div
+          class="learning-screen"
+          id="finger-search-screen">
+
+          <p class="subtitle" id="finger-subtitle">
+            画像をクリックすると、<br>
+            指文字を拡大表示できます。
+          </p>
+
+
+          <!-- 指文字表 -->
+          <div class="finger-chart" id="finger-chart">
+
+            <img
+              src="Fingerspelling/指文字表.png"
+              alt="指文字表"
+              class="finger-chart-image">
+
+              <!-- あ行 -->
+              <button
+                class="finger-hotspot"
+                data-video-id="あのYouTubeID"
+                data-letter="あ"
+                style="
+                top: 0%;
+                left: 90%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="いのYouTubeID"
+                data-letter="い"
+                style="
+                top: 20%;
+                left: 90%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="うのYouTubeID"
+                data-letter="う"
+                style="
+                top: 40%;
+                left: 90%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="えのYouTubeID"
+                data-letter="え"
+                style="
+                top: 60%;
+                left: 90%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="おのYouTubeID"
+                data-letter="お"
+                style="
+                top: 80%;
+                left: 90%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+
+              <!-- か行 -->
+              <button
+                class="finger-hotspot"
+                data-video-id="かのYouTubeID"
+                data-letter="か"
+                style="
+                top: 0%;
+                left: 80%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="きのYouTubeID"
+                data-letter="き"
+                style="
+                top: 20%;
+                left: 80%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="くのYouTubeID"
+                data-letter="く"
+                style="
+                top: 40%;
+                left: 80%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="けのYouTubeID"
+                data-letter="け"
+                style="
+                top: 60%;
+                left: 80%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="このYouTubeID"
+                data-letter="こ"
+                style="
+                top: 80%;
+                left: 80%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+
+              <!-- さ行 -->
+              <button
+                class="finger-hotspot"
+                data-video-id="さのYouTubeID"
+                data-letter="さ"
+                style="
+                top: 0%;
+                left: 70%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="しのYouTubeID"
+                data-letter="し"
+                style="
+                top: 20%;
+                left: 70%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="すのYouTubeID"
+                data-letter="す"
+                style="
+                top: 40%;
+                left: 70%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="せのYouTubeID"
+                data-letter="せ"
+                style="
+                top: 60%;
+                left: 70%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="そのYouTubeID"
+                data-letter="そ"
+                style="
+                top: 80%;
+                left: 70%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+
+              <!-- た行 -->
+              <button
+                class="finger-hotspot"
+                data-video-id="たのYouTubeID"
+                data-letter="た"
+                style="
+                top: 0%;
+                left: 60%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="ちのYouTubeID"
+                data-letter="ち"
+                style="
+                top: 20%;
+                left: 60%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="つのYouTubeID"
+                data-letter="つ"
+                style="
+                top: 40%;
+                left: 60%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="てのYouTubeID"
+                data-letter="て"
+                style="
+                top: 60%;
+                left: 60%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="とのYouTubeID"
+                data-letter="と"
+                style="
+                top: 80%;
+                left: 60%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+
+              <!-- な行 -->
+              <button
+                class="finger-hotspot"
+                data-video-id="なのYouTubeID"
+                data-letter="な"
+                style="
+                top: 0%;
+                left: 50%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="にのYouTubeID"
+                data-letter="に"
+                style="
+                top: 20%;
+                left: 50%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="ぬのYouTubeID"
+                data-letter="ぬ"
+                style="
+                top: 40%;
+                left: 50%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="ねのYouTubeID"
+                data-letter="ね"
+                style="
+                top: 60%;
+                left: 50%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="ののYouTubeID"
+                data-letter="の"
+                style="
+                top: 80%;
+                left: 50%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+
+              <!-- は行 -->
+              <button
+                class="finger-hotspot"
+                data-video-id="はのYouTubeID"
+                data-letter="は"
+                style="
+                top: 0%;
+                left: 40%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="ひのYouTubeID"
+                data-letter="ひ"
+                style="
+                top: 20%;
+                left: 40%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="ふのYouTubeID"
+                data-letter="ふ"
+                style="
+                top: 40%;
+                left: 40%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="へのYouTubeID"
+                data-letter="へ"
+                style="
+                top: 60%;
+                left: 40%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="ほのYouTubeID"
+                data-letter="ほ"
+                style="
+                top: 80%;
+                left: 40%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+
+              <!-- ま行 -->
+              <button
+                class="finger-hotspot"
+                data-video-id="まのYouTubeID"
+                data-letter="ま"
+                style="
+                top: 0%;
+                left: 30%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="みのYouTubeID"
+                data-letter="み"
+                style="
+                top: 20%;
+                left: 30%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="むのYouTubeID"
+                data-letter="む"
+                style="
+                top: 40%;
+                left: 30%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="めのYouTubeID"
+                data-letter="め"
+                style="
+                top: 60%;
+                left: 30%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="ものYouTubeID"
+                data-letter="も"
+                style="
+                top: 80%;
+                left: 30%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+
+              <!-- や行、濁音、半濁音 -->
+              <button
+                class="finger-hotspot"
+                data-video-id="やのYouTubeID"
+                data-letter="や"
+                style="
+                top: 0%;
+                left: 20%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="濁音のYouTubeID"
+                data-letter="だくおん"
+                style="
+                top: 20%;
+                left: 20%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="ゆのYouTubeID"
+                data-letter="ゆ"
+                style="
+                top: 40%;
+                left: 20%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="半濁音のYouTubeID"
+                data-letter="はんだくおん"
+                style="
+                top: 60%;
+                left: 20%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="よのYouTubeID"
+                data-letter="よ"
+                style="
+                top: 80%;
+                left: 20%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+
+              <!-- ら行 -->
+              <button
+                class="finger-hotspot"
+                data-video-id="らのYouTubeID"
+                data-letter="ら"
+                style="
+                top: 0%;
+                left: 10%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="りのYouTubeID"
+                data-letter="り"
+                style="
+                top: 20%;
+                left: 10%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="るのYouTubeID"
+                data-letter="る"
+                style="
+                top: 40%;
+                left: 10%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="れのYouTubeID"
+                data-letter="れ"
+                style="
+                top: 60%;
+                left: 10%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="ろのYouTubeID"
+                data-letter="ろ"
+                style="
+                top: 80%;
+                left: 10%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+
+              <!-- わ行、促音、拗音、長音 -->
+              <button
+                class="finger-hotspot"
+                data-video-id="わのYouTubeID"
+                data-letter="わ"
+                style="
+                top: 0%;
+                left: 0%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="拗音、促音のYouTubeID"
+                data-letter="ようおん、そくおん"
+                style="
+                top: 20%;
+                left: 0%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="をのYouTubeID"
+                data-letter="を"
+                style="
+                top: 40%;
+                left: 0%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="長音のYouTubeID"
+                data-letter="ちょうおん"
+                style="
+                top: 60%;
+                left: 0%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+              <button
+                class="finger-hotspot"
+                data-video-id="んのYouTubeID"
+                data-letter="ん"
+                style="
+                top: 80%;
+                left: 0%;
+                width: 10%;
+                height: 20%;
+              ">
+              </button>
+
+          </div>
+
+
+
+
+
+
+<!-- 2つのゲームボタンを横並びにする -->
+<div class="finger-game-buttons">
+
+  <!-- 指文字当てゲームの開始ボタン -->
+  <div id="finger-guess-start-area">
+    <button type="button" id="finger-guess-start-button">
+      指文字当てゲーム
+    </button>
+  </div>
+
+
+<!-- 指文字当てゲームの画面 -->
+<div id="finger-guess-game" hidden>
+
+  <h2>指文字当てゲーム</h2>
+
+  <p>指文字を見て、ことばを当てよう！</p>
+  <p>※ひらがなで入力してください。</p>
+
+  <!-- 問題の指文字画像 -->
+  <div id="finger-guess-images"></div>
+
+  <!-- 回答欄 -->
+  <div class="guess-answer-row">
+    <input
+      type="text"
+      id="finger-guess-input"
+      placeholder="ひらがなでいれてね">
+
+    <button type="button" id="finger-guess-answer-button">
+      こたえる
+    </button>
+  </div>
+
+  <!-- 正解・不正解の表示 -->
+  <p id="finger-guess-result" aria-live="polite"></p>
+
+  <!-- 操作ボタン -->
+  <div class="guess-control-row">
+    <button type="button" id="finger-guess-next-button">
+      つぎの問題
+    </button>
+
+    <button type="button" id="finger-guess-back-button">
+      指文字表にもどる
+    </button>
+  </div>
+
+</div>
+
+
+
+
+
+            <!-- しりとり開始ボタン -->
+            <div id="finger-shiritori-start-area">
+
+              <button
+                type="button"
+                id="finger-shiritori-start-button">
+                しりとりをする
+              </button>
+
+            </div>
+
+            </div> <!-- finger-game-buttons を閉じる -->
+
+            <!-- コンピューター対戦画面 -->
+            <div id="finger-shiritori-game" hidden>
+
+              <h2>コンピューターとしりとり</h2>
+
+              <p>コンピューターのことば</p>
+
+              <p id="finger-shiritori-word" hidden></p>
+
+
+              <!-- コンピューターの指文字画像を表示する場所 -->
+              <div id="finger-shiritori-images"></div>
+
+
+              <p id="finger-shiritori-message">
+                「ご」からはじまることばをいれてね！
+              </p>
+
+
+            <!-- 1段目：入力欄と回答ボタン -->
+            <div class="shiritori-answer-row">
+
+              <input
+                type="text"
+                id="finger-shiritori-input"
+                placeholder="ひらがなでいれてね">
+
+              <button
+                type="button"
+                id="finger-shiritori-answer-button">
+                こたえる
+              </button>
+
+            </div>
+
+            <!-- 使用した単語の履歴（非表示） -->
+            <p id="finger-shiritori-history" hidden></p>
+
+            <!-- 2段目：操作ボタン -->
+            <div class="shiritori-control-row">
+
+              <button
+                type="button"
+                id="finger-shiritori-back-button">
+                指文字表にもどる
+              </button>
+
+              <button
+                type="button"
+                id="finger-shiritori-restart-button">
+                もういちど
+              </button>
+
+            </div>
+
+
+            </div>
+
+
+
+            <div
+              class="finger-item-contents"
+              id="finger-item-contents">
+            </div>
+
+        </div>
+        <!-- 指文字：クイズ画面 -->
+        <div
+          class="quiz-screen"
+          id="finger-quiz-screen">
+
+          
+        <p class="subtitle" id="finger-quiz-subtitle">
+          下の動画に表示される指文字を見て、<br>
+          答えを入力してください。<br>
+          ※ひらがなで入力してください。
+        </p>
+
+
+          <div class="quiz-content">
+
+            <!-- YouTube動画 -->
+            <div
+              class="quiz-video"
+              id="finger-quiz-video">
+            </div>
+
+
+            <!-- 回答入力 -->
+            <div
+              class="answer-area"
+              id="finger-quiz-answer-area">
+
+              <input
+                type="text"
+                id="finger-quiz-answer-input"
+                placeholder="答えを入力してください">
+
+              <button
+                type="button"
+                id="finger-quiz-answer-button">
+                回答する
+              </button>
+
+            </div>
+
+
+            <!-- 正解を表示する場所 -->
+            <p
+              class="quiz-answer-title"
+              id="finger-quiz-answer-title">
+            </p>
+
+
+            <!-- 回答後に表示 -->
+            <div
+              class="quiz-after-buttons"
+              id="finger-quiz-after-buttons">
+
+              <a
+                href="#"
+                class="view-results-button"
+                id="finger-view-results-button">
+                結果を見る
+              </a>
+
+              <a
+                href="#"
+                class="next-button"
+                id="finger-next-quiz-button">
+                次へ
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+
+      </section>
+
+      
+        <!-- ゆびもじ：右側カテゴリー -->
+
+        <aside
+          class="category-list"
+          id="finger-category-list">
+
+          <button
+            class="finger-category-item active"
+            data-category="chart">
+            指文字表
+          </button>
+
+          <button
+            class="finger-category-item"
+            data-category="food">
+            食べ物
+          </button>
+
+          <button
+            class="finger-category-item"
+            data-category="animal">
+            生き物
+          </button>
+
+          <button
+            class="finger-category-item"
+            data-category="job">
+            仕事
+          </button>
+
+          <button
+            class="finger-category-item"
+            data-category="country">
+            国
+          </button>
+
+          <button
+            class="finger-category-item"
+            data-category="geography">
+            地理
+          </button>
+
+        </aside>
+
+
+
+    </div>
+
+  </main>
+
+</div>
+
+
+
+
+<!-- =========================
+     動画モーダル
+========================= -->
+
+<div class="video-modal" id="video-modal">
+
+  <div class="video-modal-content">
+
+    <button
+      type="button"
+      class="video-modal-close"
+      id="video-modal-close">
+      ×
+    </button>
+
+    <div
+      class="modal-youtube"
+      id="modal-youtube">
+    </div>
+
+    <p
+      class="modal-title"
+      id="modal-title">
+      覚える
+    </p>
+
+  </div>
+
+</div>
+
+
+
+<!-- =========================
+     静止画像モーダル
+========================= -->
+
+<div
+  class="image-modal"
+  id="image-modal">
+
+  <div class="image-modal-content">
+
+    <button
+      type="button"
+      class="image-modal-close"
+      id="image-modal-close">
+      ×
+    </button>
+
+    <img
+      src=""
+      alt=""
+      id="modal-image">
+
+    <p
+      class="image-modal-title"
+      id="image-modal-title">
+    </p>
+
+  </div>
+
+</div>
+
+
+
+
+
+<!-- =========================
+     指文字専用モーダル
+========================= -->
+
+<div
+  class="finger-spelling-modal"
+  id="finger-spelling-modal">
+
+  <div class="finger-spelling-modal-content">
+
+    <!-- 閉じるボタン -->
+    <button
+      type="button"
+      class="finger-modal-close"
+      id="finger-modal-close">
+      ×
+    </button>
+
+    <!-- 指文字画像と1文字ずつの文字 -->
+    <div
+      class="finger-modal-images"
+      id="finger-modal-images">
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+<!-- しゅわクイズ結果モーダル -->
+<div id="quiz-result-modal" class="quiz-result-modal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="quiz-result-heading">
+
+  <div class="quiz-result-modal-content">
+
+    <button type="button"
+            id="quiz-result-close"
+            class="quiz-result-close"
+            aria-label="閉じる">×</button>
+
+    <h2 id="quiz-result-heading">クイズの結果</h2>
+
+    <p id="quiz-result-score"></p>
+
+    <div id="quiz-result-list"></div>
+
+    <button type="button"
+            id="quiz-result-done"
+            class="quiz-result-done">閉じる</button>
+
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  <!-- ログイン画面 -->
+<dialog id="login-modal" class="account-modal">
+
+  <button type="button" class="account-close"
+    aria-label="閉じる">×</button>
+
+  <h2>ログイン</h2>
+
+  <form id="login-form">
+
+    <label for="login-email">
+      メールアドレス
+    </label>
+
+
+    <!-- メールアドレス入力欄 -->
+    <input
+      type="email"
+      id="login-email"
+      name="email"
+      autocomplete="email"
+      required>
+
+
+    <label for="login-password">
+      パスワード
+    </label>
+
+
+    <input
+      type="password"
+      id="login-password"
+      name="password"
+      autocomplete="current-password"
+      required>
+
+
+    <label class="password-check">
+      <input type="checkbox" id="show-password">
+      パスワードを表示する
+    </label>
+
+
+
+    <!-- ログイン結果の表示場所 -->
+    <p id="login-message" aria-live="polite"></p>
+
+    <button type="submit" class="account-submit">
+      ログイン
+    </button>
+
+
+
+
+    <button
+      type="button"
+      class="account-link"
+      id="register-button">
+      新規アカウント登録
+    </button>
+
+    <button
+      type="button"
+      class="account-link"
+      id="forgot-password-button">
+      パスワードを忘れた方
+    </button>
+
+  </form>
+
+</dialog>
+
+
+
+
+
+
+<!-- お問い合わせ画面 -->
+<dialog id="contact-modal" class="account-modal">
+
+  <button type="button" class="account-close"
+    aria-label="閉じる">×</button>
+
+  <h2>お問い合わせ</h2>
+
+  <form id="contact-form">
+
+    <label for="contact-name">
+      お名前
+    </label>
+
+    <input
+      type="text"
+      id="contact-name"
+      autocomplete="name"
+      required>
+
+    <label for="contact-email">
+      メールアドレス
+    </label>
+
+    <input
+      type="email"
+      id="contact-email"
+      autocomplete="email"
+      required>
+
+    <label for="contact-message">
+      お問い合わせ内容
+    </label>
+
+    <textarea
+      id="contact-message"
+      rows="6"
+      required></textarea>
+
+    <button type="submit" class="account-submit">
+      送信する
+    </button>
+
+  </form>
+
+</dialog>
+
+
+
+
+
+
+
+<!-- 新規アカウント登録画面 -->
+<dialog id="register-modal" class="account-modal">
+
+  <button
+    type="button"
+    class="account-close"
+    aria-label="閉じる">
+    ×
+  </button>
+
+  <h2>新規アカウント登録</h2>
+
+  <form id="register-form">
+
+    <label for="register-username">
+      ユーザー名
+    </label>
+
+    <input
+      type="text"
+      id="register-username"
+      name="username"
+      maxlength="50"
+      required>
+
+    <label for="register-email">
+      メールアドレス
+    </label>
+
+    <input
+      type="email"
+      id="register-email"
+      name="email"
+      autocomplete="email"
+      required>
+
+    <label for="register-password">
+      パスワード
+    </label>
+
+    <input
+      type="password"
+      id="register-password"
+      name="password"
+      autocomplete="new-password"
+      minlength="8"
+      required>
+
+    <label for="register-password-confirm">
+      パスワード（確認）
+    </label>
+
+    <input
+      type="password"
+      id="register-password-confirm"
+      name="password_confirm"
+      autocomplete="new-password"
+      minlength="8"
+      required>
+
+    <p id="register-message" aria-live="polite"></p>
+
+    <button type="submit" class="account-submit">
+      アカウントを登録する
+    </button>
+
+    <button
+      type="button"
+      class="account-link"
+      id="back-to-login">
+      ログイン画面に戻る
+    </button>
+
+  </form>
+
+</dialog>
+
+
+
+
+
+<!-- パスワード再設定申請画面 -->
+<dialog id="forgot-password-modal" class="account-modal">
+
+  <button
+    type="button"
+    class="account-close"
+    aria-label="閉じる">
+    ×
+  </button>
+
+  <h2>パスワード再設定</h2>
+
+  <p>
+    登録したメールアドレスを入力してください。
+  </p>
+
+  <form id="forgot-password-form">
+
+    <label for="forgot-password-email">
+      メールアドレス
+    </label>
+
+    <input
+      type="email"
+      id="forgot-password-email"
+      name="email"
+      autocomplete="email"
+      required>
+
+    <p id="forgot-password-message"
+       aria-live="polite"></p>
+
+    <button type="submit" class="account-submit">
+      再設定メールを送信する
+    </button>
+
+    <button
+      type="button"
+      class="account-link"
+      id="forgot-back-to-login">
+      ログイン画面に戻る
+    </button>
+
+  </form>
+
+</dialog>
+
+
+
+
+
+<!-- JavaScriptを実行 -->
+<script src="script(2).js"></script>
+
+
+
+
+</body>
+
+</html>
