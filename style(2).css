@@ -2744,3 +2744,410 @@ CSSは手話側の .category-item と同じ見た目を使いたいので、ま�
 
 
 
+/* =========================
+   手話カテゴリープルダウン
+========================= */
+
+/* パソコンでは非表示 */
+#sign-category-dropdown {
+  display: none;
+}
+
+#sign-category-options[hidden] {
+  display: none !important;
+}
+
+
+/* スマホ専用 */
+@media (max-width: 768px) {
+
+  /* 元のカテゴリー欄を非表示 */
+  #sign-category-list {
+    display: none;
+  }
+
+  /* プルダウン全体 */
+  #sign-category-dropdown {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  /* 元のカテゴリー名表示を削除 */
+  #sign-page .mode-switch::after {
+    display: none;
+  }
+
+  /* プルダウンを開くボタン */
+  #sign-category-toggle {
+    position: relative;
+
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 35px;
+
+    background-color: #42b951;
+    color: black;
+
+    border: 1px solid black;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+  }
+
+  /* 矢印 */
+  #sign-category-toggle .category-arrow {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* メニューを開いたとき */
+  #sign-category-toggle[aria-expanded="true"]
+  .category-arrow {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  /* カテゴリー一覧 */
+  #sign-category-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    margin-top: 8px;
+  }
+
+  /* 選択されていないボタン */
+  #sign-category-options .category-item {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+
+    background-color: #bcbcbc;
+    color: black;
+
+    border: 1px solid #777;
+    border-radius: 8px;
+
+    font-size: 14px;
+  }
+
+  /* 選択中のボタンのみ緑色 */
+  #sign-category-options .category-item.active {
+    background-color: #0b8f38;
+    color: white;
+    border-color: #0b8f38;
+  }
+
+  /* 制作中の吹き出しを非表示 */
+  #sign-category-options .image-tooltip {
+    display: none !important;
+  }
+
+  /* 未完成カテゴリーの余分な空白を削除 */
+  #sign-page .mode-switch.show-incomplete {
+    min-height: 0;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   未完成カテゴリー用モーダル
+========================= */
+
+#incomplete-modal {
+  position: fixed;
+
+  width: 90%;
+  max-width: 650px;
+  max-height: 90vh;
+
+  margin: auto;
+  padding: 60px 15px 15px;
+
+  box-sizing: border-box;
+
+  background-color: #ffffcc;
+
+  border: none;
+  border-radius: 15px;
+
+  overflow: auto;
+}
+
+/* 背景を暗くする */
+#incomplete-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* 案内画像 */
+#incomplete-modal img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  max-height: 65vh;
+  object-fit: contain;
+}
+
+/* 閉じるボタン */
+#incomplete-modal-close {
+  position: absolute;
+
+  top: 10px;
+  right: 10px;
+
+  width: 44px;
+  height: 44px;
+
+  background-color: black;
+  color: white;
+
+  border: none;
+  border-radius: 50%;
+
+  font-size: 30px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+
+  #incomplete-modal {
+    width: 94%;
+    padding: 60px 10px 10px;
+  }
+
+}
+
+
+
+
+
+
+
+
+/* =========================
+   指文字カテゴリープルダウン
+========================= */
+
+/* パソコンでは非表示 */
+#finger-category-dropdown {
+  display: none;
+}
+
+#finger-category-options[hidden] {
+  display: none !important;
+}
+
+/* 未選択のカテゴリーボタン */
+#finger-page .finger-category-item {
+  background-color: #afe39b;
+  color: #333;
+}
+
+/* 選択中のカテゴリーボタン */
+#finger-page .finger-category-item.active {
+  background-color: #0b8f38;
+  color: white;
+}
+
+/* スマホ専用 */
+@media (max-width: 768px) {
+
+  /* 元のカテゴリー欄を非表示 */
+  #finger-category-list {
+    display: none !important;
+  }
+
+  /* プルダウン全体 */
+  #finger-category-dropdown {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  /* プルダウンボタン */
+  #finger-category-toggle {
+    position: relative;
+
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 35px;
+
+    background-color: #42b951;
+    color: black;
+
+    border: 1px solid black;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+  }
+
+  /* 矢印 */
+  #finger-category-toggle .category-arrow {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* メニューを開いたとき */
+  #finger-category-toggle[aria-expanded="true"]
+  .category-arrow {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  /* カテゴリー一覧 */
+  #finger-category-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    margin-top: 8px;
+  }
+
+/* 未選択のボタン */
+  #finger-category-options .finger-category-item {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+
+    background-color: #afe39b;
+    color: #333;
+
+    border: 1px solid #777;
+    border-radius: 8px;
+
+    font-size: 14px;
+  }
+
+  /* 選択中のボタン */
+  #finger-category-options .finger-category-item.active {
+    background-color: #0b8f38;
+    color: white;
+    border-color: #0b8f38;
+  }
+
+  /* 古いカテゴリー用吹き出しを非表示 */
+  #finger-category-options .image-tooltip {
+    display: none !important;
+  }
+
+}
+
+
+
+
+
+
+
+/* 指文字クイズ終了画像 */
+.finger-quiz-complete-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* クイズ終了時の画像表示領域 */
+#finger-quiz-video:has(.finger-quiz-complete-image) {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  overflow: hidden;
+}
+
+
+
+
+
+
+
+
+
+/* 手話クイズ終了時の画像表示領域 */
+#quiz-video.quiz-complete {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  overflow: hidden;
+}
+
+/* 手話クイズ終了画像 */
+#quiz-video .finger-quiz-complete-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+
+
+
+
+
+
+
+
+/* 指文字クイズ全問終了後の結果表示 */
+#finger-quiz-inline-results {
+  margin: 20px auto;
+  padding: 20px;
+  width: 90%;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 2px solid #333;
+  border-radius: 12px;
+}
+
+/* 正解数 */
+#finger-quiz-inline-score {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+/* 回答履歴 */
+#finger-quiz-inline-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* 各問題の結果 */
+#finger-quiz-inline-list .quiz-result-row {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+
+
+
+
+
+
+
+
+
+

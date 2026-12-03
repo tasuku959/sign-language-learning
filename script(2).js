@@ -15,7 +15,11 @@ const categoryItems = document.querySelectorAll(".category-item");
 const modeSwitch =
   document.querySelector("#sign-page .mode-switch");
 
-const signIncompleteScreen = document.querySelector("#sign-incomplete-screen");
+const incompleteModal =
+  document.querySelector("#incomplete-modal");
+
+const incompleteModalClose =
+  document.querySelector("#incomplete-modal-close");
 
 const signButton =
   document.querySelector("#sign-button");
@@ -266,7 +270,6 @@ signButton.addEventListener("click", function() {
   fingerButton.classList.remove("active");
 
   // ④ 未完成カテゴリーの案内を非表示にする
-  signIncompleteScreen.hidden = true;
   modeSwitch.classList.remove("show-incomplete");
 
   // ⑤ 「調べる」「クイズ」のボタンを表示する
@@ -1458,8 +1461,12 @@ function showNextQuiz() {
   // 全問終了
   if (quizRemainingItems.length === 0) {
 
-    quizVideo.textContent =
-      "このカテゴリーのクイズは ぜんぶ おわりました！";
+    quizVideo.innerHTML = `
+      <img
+        src="images/finger-quiz-complete.png"
+        alt="このカテゴリーのクイズが完了しました！"
+        class="finger-quiz-complete-image">
+    `;
 
     quizVideo.classList.add("quiz-complete");
 
@@ -1490,8 +1497,8 @@ function showNextQuiz() {
 
     // 正解数を表示
     score.textContent =
-      "せいかい：" + correct + " / " +
-      signResults.length + "もん";
+      "正解：" + correct + " / " +
+      signResults.length + "問";
 
     // 前回の結果を削除
     list.replaceChildren();
@@ -1680,8 +1687,8 @@ viewResultsButton.addEventListener("click", function(event) {
   const list = document.querySelector("#quiz-result-list");
 
   score.textContent =
-    "せいかい：" + correct + " / " +
-    signResults.length + "もん";
+    "正解：" + correct + " / " +
+    signResults.length + "問";
 
   list.innerHTML = "";
 
@@ -1916,6 +1923,16 @@ categoryItems.forEach(function(item) {
 
   item.addEventListener("click", function() {
 
+    // 未完成カテゴリーの場合
+    if (item.classList.contains("category-incomplete")) {
+
+      // モーダルを表示する
+      incompleteModal.showModal();
+
+      return;
+
+    }
+
     // 全カテゴリーからactiveを外す
     categoryItems.forEach(function(button) {
       button.classList.remove("active");
@@ -1954,18 +1971,7 @@ categoryItems.forEach(function(item) {
       .replace(/\s+/g, "");
     modeSwitch.dataset.category = categoryName;
 
-    // 未完成カテゴリーでは、一覧・クイズの代わりに案内画像を表示
-    if (item.classList.contains("category-incomplete")) {
-      signIncompleteScreen.hidden = false;
-      modeSwitch.classList.add("show-incomplete");
-      searchScreen.style.display = "none";
-      quizScreen.style.display = "none";
-      searchArea.style.display = "none";
-      return;
-    }
 
-    // 完成カテゴリーに戻ったら通常画面を復元
-    signIncompleteScreen.hidden = true;
     modeSwitch.classList.remove("show-incomplete");
 
     // 現在選択中のカテゴリーを保存
@@ -2532,7 +2538,7 @@ itemContents.addEventListener("click", function(event) {
   iframe.src =
     "https://www.youtube.com/embed/"
     + videoId
-    + "?autoplay=1";
+    + "?autoplay=1&mute=1&playsinline=1";
 
 
   iframe.allow =
@@ -2786,6 +2792,11 @@ let fingerAnswered = false;
 
 function startFingerQuiz() {
 
+  // 前回のクイズ結果を非表示
+  document.querySelector(
+    "#finger-quiz-inline-results"
+  ).style.display = "none";
+
   let items = [];
 
 
@@ -2867,17 +2878,70 @@ function showNextFingerQuiz() {
   // 全問終了
   if (!fingerRemainingItems.length) {
 
-    fingerQuizVideo.textContent =
-      "このカテゴリーのクイズは ぜんぶ おわりました！";
+    fingerQuizVideo.innerHTML = `
+      <img
+        src="images/finger-quiz-complete.png"
+        alt="このカテゴリーのクイズが完了しました！"
+        class="finger-quiz-complete-image">
+    `;
 
     fingerQuizVideo.classList.add("quiz-complete");
 
     fingerAnswerArea.style.display = "none";
-    fingerAfterButtons.style.display = "flex";
+    fingerAfterButtons.style.display = "none";
     fingerNextButton.style.display = "none";
 
+    // 正解数を計算
+    const correct = fingerResults.filter(
+      result => result.correct
+    ).length;
+
+    // 結果を表示する場所
+    const resultsArea =
+      document.querySelector("#finger-quiz-inline-results");
+
+    const score =
+      document.querySelector("#finger-quiz-inline-score");
+
+    const list =
+      document.querySelector("#finger-quiz-inline-list");
+
+    // 正解数を表示
+    score.textContent =
+      "正解：" + correct + " / " +
+      fingerResults.length + "問";
+
+    // 前回の結果を削除
+    list.replaceChildren();
+
+    // 各問題の結果を表示
+    fingerResults.forEach(function(result) {
+
+      const row = document.createElement("div");
+      row.className = "quiz-result-row";
+
+      const name = document.createElement("strong");
+
+      name.textContent =
+        (result.correct ? "○ " : "× ") + result.title;
+
+      const answer = document.createElement("span");
+
+      answer.textContent =
+        "こたえ：" + result.answer;
+
+      row.appendChild(name);
+      row.appendChild(answer);
+
+      list.appendChild(row);
+
+    });
+
+    // 結果を自動表示
+    resultsArea.style.display = "block";
+
     return;
-  }
+      }
 
   fingerQuizVideo.classList.remove("quiz-complete");
   fingerNextButton.style.display = "";
@@ -2992,11 +3056,11 @@ document.querySelector("#finger-view-results-button")
 
     // 正解数を表示
     score.textContent =
-      "せいかい：" +
+      "正解：" +
       correct +
       " / " +
       fingerResults.length +
-      "もん";
+      "問";
 
     // 前回の結果を消去
     list.innerHTML = "";
@@ -3103,7 +3167,7 @@ items.forEach(function(data) {
       iframe.src =
         "https://www.youtube.com/embed/" +
         encodeURIComponent(data.videoId) +
-        "?autoplay=1";
+        "?autoplay=1&mute=1&playsinline=1";
 
       iframe.title = data.title + "の動画";
 
@@ -3334,7 +3398,7 @@ fingerItemContents.addEventListener(
     iframe.src =
       "https://www.youtube.com/embed/"
       + videoId
-      + "?autoplay=1";
+      + "?autoplay=1&mute=1&playsinline=1";
 
     iframe.allow =
       "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
@@ -4147,7 +4211,7 @@ quizVideo.addEventListener("click", function(event) {
     iframe.src =
       "https://www.youtube.com/embed/" +
       encodeURIComponent(currentQuizItem.videoId) +
-      "?autoplay=1";
+      "?autoplay=1&mute=1&playsinline=1";
 
     iframe.allow = "autoplay; encrypted-media; picture-in-picture";
     iframe.allowFullscreen = true;
@@ -4742,6 +4806,344 @@ forgotPasswordForm.addEventListener("submit", async function(event) {
   }
 
 });
+
+
+
+
+
+
+
+/* =========================
+   手話カテゴリープルダウン
+========================= */
+
+const signCategoryDropdown =
+  document.querySelector("#sign-category-dropdown");
+
+const signCategoryToggle =
+  document.querySelector("#sign-category-toggle");
+
+const signCategoryLabel =
+  document.querySelector("#sign-category-label");
+
+const signCategoryOptions =
+  document.querySelector("#sign-category-options");
+
+const signCategoryList =
+  document.querySelector("#sign-category-list");
+
+
+// スマホの画面幅を判定
+const categoryMediaQuery =
+  window.matchMedia("(max-width: 768px)");
+
+
+// メニューを閉じる関数
+function closeSignCategoryMenu() {
+
+  signCategoryOptions.hidden = true;
+
+  signCategoryToggle.setAttribute(
+    "aria-expanded", "false"
+  );
+
+}
+
+
+// スマホ・パソコンに応じて
+// カテゴリーボタンの配置を変更
+function moveSignCategoryItems() {
+
+  categoryItems.forEach(function(item) {
+
+    if (categoryMediaQuery.matches) {
+
+      // スマホの場合
+      signCategoryOptions.appendChild(item);
+
+    } else {
+
+      // パソコンの場合
+      signCategoryList.appendChild(item);
+
+    }
+
+  });
+
+  closeSignCategoryMenu();
+
+}
+
+
+// 最初の配置
+moveSignCategoryItems();
+
+
+// 画面サイズが変わったとき
+categoryMediaQuery.addEventListener(
+  "change",
+  moveSignCategoryItems
+);
+
+
+// プルダウンの開閉
+signCategoryToggle.addEventListener(
+  "click",
+  function() {
+
+    signCategoryOptions.hidden =
+      !signCategoryOptions.hidden;
+
+    signCategoryToggle.setAttribute(
+      "aria-expanded",
+      String(!signCategoryOptions.hidden)
+    );
+
+  }
+);
+
+
+// カテゴリーを選択したとき
+categoryItems.forEach(function(item) {
+
+  item.addEventListener("click", function() {
+
+    // 未完成カテゴリーの場合はメニューを閉じない
+if (item.classList.contains("category-incomplete")) {
+  return;
+}
+
+    // 選択したカテゴリー名を表示
+    signCategoryLabel.textContent =
+      modeSwitch.dataset.category;
+
+    // メニューを閉じる
+    closeSignCategoryMenu();
+
+  });
+
+});
+
+
+// メニューの外側を押したとき
+document.addEventListener("click", function(event) {
+
+  // 未完成カテゴリー用モーダルの操作では
+  // プルダウンメニューを閉じない
+  if (incompleteModal.contains(event.target)) {
+    return;
+  }
+
+  if (!signCategoryDropdown.contains(event.target)) {
+
+    closeSignCategoryMenu();
+
+  }
+
+});
+
+
+// 手話ページに戻ったとき
+signButton.addEventListener("click", function() {
+
+  signCategoryLabel.textContent = "よく使う手話";
+
+  closeSignCategoryMenu();
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   未完成カテゴリー用モーダル
+========================= */
+
+// ×ボタンを押したとき
+incompleteModalClose.addEventListener(
+  "click",
+  function() {
+
+    incompleteModal.close();
+
+  }
+);
+
+
+// モーダルの外側を押したとき
+incompleteModal.addEventListener(
+  "click",
+  function(event) {
+
+    if (event.target === incompleteModal) {
+
+      const rect =
+        incompleteModal.getBoundingClientRect();
+
+      if (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      ) {
+
+        incompleteModal.close();
+
+      }
+
+    }
+
+  }
+);
+
+
+
+
+
+
+
+
+/* =========================
+   指文字カテゴリープルダウン
+========================= */
+
+const fingerCategoryDropdown =
+  document.querySelector("#finger-category-dropdown");
+
+const fingerCategoryToggle =
+  document.querySelector("#finger-category-toggle");
+
+const fingerCategoryLabel =
+  document.querySelector("#finger-category-label");
+
+const fingerCategoryOptions =
+  document.querySelector("#finger-category-options");
+
+const fingerCategoryList =
+  document.querySelector("#finger-category-list");
+
+
+// メニューを閉じる
+function closeFingerCategoryMenu() {
+
+  fingerCategoryOptions.hidden = true;
+
+  fingerCategoryToggle.setAttribute(
+    "aria-expanded", "false"
+  );
+
+}
+
+
+// カテゴリーボタンを移動する
+function moveFingerCategoryItems() {
+
+  fingerCategoryItems.forEach(function(item) {
+
+    if (categoryMediaQuery.matches) {
+
+      // スマホの場合
+      fingerCategoryOptions.appendChild(item);
+
+    } else {
+
+      // パソコンの場合
+      fingerCategoryList.appendChild(item);
+
+    }
+
+  });
+
+  closeFingerCategoryMenu();
+
+}
+
+
+// 最初の配置
+moveFingerCategoryItems();
+
+
+// 画面サイズが変わったとき
+categoryMediaQuery.addEventListener(
+  "change",
+  moveFingerCategoryItems
+);
+
+
+// プルダウンの開閉
+fingerCategoryToggle.addEventListener(
+  "click",
+  function() {
+
+    fingerCategoryOptions.hidden =
+      !fingerCategoryOptions.hidden;
+
+    fingerCategoryToggle.setAttribute(
+      "aria-expanded",
+      String(!fingerCategoryOptions.hidden)
+    );
+
+  }
+);
+
+
+// カテゴリーを押したとき
+fingerCategoryItems.forEach(function(item) {
+
+  item.addEventListener("click", function() {
+
+    // 選択したカテゴリー名を表示する
+    fingerCategoryLabel.textContent =
+      item.textContent.trim();
+
+    // プルダウンメニューを閉じる
+    closeFingerCategoryMenu();
+
+  });
+
+});
+
+
+// メニューの外側を押したとき
+document.addEventListener("click", function(event) {
+
+  // モーダルを操作した場合は閉じない
+  if (incompleteModal.contains(event.target)) {
+    return;
+  }
+
+  if (!fingerCategoryDropdown.contains(event.target)) {
+
+    closeFingerCategoryMenu();
+
+  }
+
+});
+
+
+// 上部の「指文字」を押したとき
+fingerButton.addEventListener("click", function() {
+
+  fingerCategoryLabel.textContent = "指文字表";
+
+  closeFingerCategoryMenu();
+
+});
+
+
+
+
+
+
+
 
 
 

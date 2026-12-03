@@ -92,6 +92,28 @@
       <section class="learning-area">
 
 
+        <!-- スマホ用カテゴリープルダウン -->
+        <div id="sign-category-dropdown">
+
+          <button
+            type="button"
+            id="sign-category-toggle"
+            aria-expanded="false"
+            aria-controls="sign-category-options">
+
+            <span id="sign-category-label">
+              よく使う手話
+            </span>
+
+            <span class="category-arrow">▼</span>
+
+          </button>
+
+          <div id="sign-category-options" hidden></div>
+
+        </div>
+
+
         <!-- しらべる・クイズ切り替えボタン -->
         <div class="mode-switch" data-category="ロボコンでよくつかうしゅわ">
 
@@ -244,16 +266,11 @@
 
         </div>
 
-        <!-- 未完成カテゴリー用の案内画像 -->
-        <div id="sign-incomplete-screen" class="sign-incomplete-screen" hidden>
-          <img src="images/未完成ですごめんなさい②.png" alt="現在、制作中です。完成まで今しばらくお待ちください。">
-        </div>
-
       </section>
 
 
       <!-- 右側カテゴリー -->
-      <aside class="category-list">
+      <aside class="category-list" id="sign-category-list">
 
         <button class="category-item active"
         data-category="robocon">
@@ -261,60 +278,42 @@
         </button>
 
         <button class="category-item category-incomplete"
-        data-category="greetings" aria-describedby="category-tooltip-1">
+        data-category="greetings">
         挨拶
-          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
-完成まで今しばらくお待ちください。</span>
         </button>
 
         <button class="category-item category-incomplete"
-        data-category="school" aria-describedby="category-tooltip-2">
-        学校
-          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
-完成まで今しばらくお待ちください。</span>
+        data-category="school">
+        学校          
         </button>
 
         <button class="category-item category-incomplete"
-        data-category="family" aria-describedby="category-tooltip-3">
-        家族
-          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
-完成まで今しばらくお待ちください。</span>
+        data-category="family">
+        家族         
         </button>
 
-        <button class="category-item category-incomplete" data-category="sports" aria-describedby="category-tooltip-4">
-        スポーツ
-          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
-完成まで今しばらくお待ちください。</span>
+        <button class="category-item category-incomplete" data-category="sports">
+        スポーツ   
         </button>
         
-        <button class="category-item category-incomplete" data-category="food" aria-describedby="category-tooltip-5">
+        <button class="category-item category-incomplete" data-category="food">
         食べ物
-          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
-完成まで今しばらくお待ちください。</span>
         </button>
 
-        <button class="category-item category-incomplete" data-category="animal" aria-describedby="category-tooltip-6">
+        <button class="category-item category-incomplete" data-category="animal">
         生き物
-          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
-完成まで今しばらくお待ちください。</span>
         </button>
 
-        <button class="category-item category-incomplete" data-category="time" aria-describedby="category-tooltip-7">
+        <button class="category-item category-incomplete" data-category="time">
         時間
-          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
-完成まで今しばらくお待ちください。</span>
         </button>
 
-        <button class="category-item category-incomplete" data-category="question" aria-describedby="category-tooltip-8">
+        <button class="category-item category-incomplete" data-category="question">
         疑問視
-          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
-完成まで今しばらくお待ちください。</span>
         </button>
 
-        <button class="category-item category-incomplete" data-category="connection" aria-describedby="category-tooltip-9">
+        <button class="category-item category-incomplete" data-category="connection">
         接続詞
-          <span class="image-tooltip" role="tooltip" id="category-tooltip-1">現在、制作中です。<br>
-完成まで今しばらくお待ちください。</span>
         </button>
 
       </aside>
@@ -336,6 +335,29 @@
 
       <!-- 左側 -->
       <section class="learning-area">
+
+                <!-- スマホ用指文字カテゴリープルダウン -->
+        <div id="finger-category-dropdown">
+
+          <button
+            type="button"
+            id="finger-category-toggle"
+            aria-expanded="false"
+            aria-controls="finger-category-options">
+
+            <span id="finger-category-label">
+              指文字表
+            </span>
+
+            <span class="category-arrow">▼</span>
+
+          </button>
+
+          <div id="finger-category-options" hidden></div>
+
+        </div>
+
+        
 
         <!-- =========================
             ゆびもじ：最初の案内画面
@@ -1205,6 +1227,16 @@
               id="finger-quiz-video">
             </div>
 
+            
+            <!-- 指文字クイズ全問終了後の結果表示 -->
+            <div id="finger-quiz-inline-results" style="display: none;">
+
+              <h2 id="finger-quiz-inline-score"></h2>
+
+              <div id="finger-quiz-inline-list"></div>
+
+            </div>
+
 
             <!-- 回答入力 -->
             <div
@@ -1705,6 +1737,28 @@
     </button>
 
   </form>
+
+</dialog>
+
+
+
+
+
+<!-- 未完成カテゴリー用モーダル -->
+<dialog id="incomplete-modal"
+        aria-label="制作中のご案内">
+
+  <!-- 閉じるボタン -->
+  <button type="button"
+          id="incomplete-modal-close"
+          aria-label="閉じる">
+    ×
+  </button>
+
+  <!-- 案内画像 -->
+  <img
+    src="images/未完成ですごめんなさい②.png"
+    alt="現在、制作中です。完成まで今しばらくお待ちください。">
 
 </dialog>
 
